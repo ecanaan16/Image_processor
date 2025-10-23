@@ -61,19 +61,54 @@ void Header::Display() {
     cout << "image_descriptor= " << (int)image_descriptor << endl;
 }
 
-Data::Data() {
+Pixel::Pixel() {
     RED = 0;
     BLUE = 0;
     GREEN = 0;
 }
 
-Data::Data(unsigned char BLUE, unsigned char GREEN, unsigned char RED) {
+Pixel::Pixel(unsigned char BLUE, unsigned char GREEN, unsigned char RED) {
     this->BLUE = BLUE;
     this->GREEN = GREEN;
     this->RED = RED;
 }
 
-void Data::Display() {
+unsigned char Pixel::GetBlue() {
+    return BLUE;
+}
+
+unsigned char Pixel::GetGreen() {
+    return GREEN;
+}
+
+unsigned char Pixel::GetRed() {
+    return RED;
+}
+
+Pixel Pixel::operator*(Pixel other) {
+    vector<float> unnormalized;
+    vector<unsigned char> normalized;
+
+    unnormalized.push_back((BLUE/255.0) * ((other.BLUE)/255.0));
+    unnormalized.push_back((GREEN/255.0) * ((other.GREEN)/255.0));
+    unnormalized.push_back((RED/255.0) * ((other.RED)/255.0));
+
+    for (int i = 0; i < unnormalized.size(); i++) {
+        if (unnormalized[i] > 1) {
+            normalized.push_back((unsigned char)((1.0 * 255) + 0.5f));
+        }
+        else if (unnormalized[i] < 0) {
+            normalized.push_back((unsigned char)((unnormalized[i] * 0) + 0.5f));
+        }
+        else {
+            normalized.push_back((unsigned char)((unnormalized[i] * 255) + 0.5f));
+        }
+    }
+    Pixel pixel(normalized[0], normalized[1], normalized[2]);
+    return pixel;
+}
+
+void Pixel::Display() {
     cout << "B: " << (int)BLUE << endl;
     cout << "G: " << (int)GREEN << endl;
     cout << "R: " << (int)RED << endl;
@@ -81,6 +116,10 @@ void Data::Display() {
 
 Image::Image() {
     header = Header();
+}
+
+int Image::PixelSize() {
+    return pixels.size();
 }
 
 void Image::ReadTGA(const string& path) {
@@ -131,16 +170,28 @@ void Image::ReadTGA(const string& path) {
         file.read(reinterpret_cast<char*>(&Green), sizeof(Green));
         char Red;
         file.read(reinterpret_cast<char*>(&Red), sizeof(Red));
-        Data pixel = Data(Blue, Green, Red);
+        Pixel pixel = Pixel(Blue, Green, Red);
 
-        pixelData.push_back(pixel);
+        pixels.push_back(pixel);
+    }
+}
+
+void Image::Multiply(Image& topLayer, Image& bottomLayer) {
+    Header header = Header();
+
+    for (int i = 0; i < topLayer.PixelSize(); i++) {
+        Pixel pixel1 = topLayer.pixels[i];
+        Pixel pixel2 = bottomLayer.pixels[i];
+
+        Pixel blended = pixel1 * pixel2;
+        pixels.push_back(blended);
     }
 }
 
 void Image::Display() {
     header.Display();
-    for (int i = 0; i < pixelData.size(); i++) {
-        pixelData[i].Display();
+    for (int i = 0; i < pixels.size(); i++) {
+        pixels[i].Display();
         cout << endl;
     }
 }

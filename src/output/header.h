@@ -33,22 +33,30 @@ struct Header {
         short x_origin, short y_origin, short image_width, short image_height, char pixel_depth, char image_descriptor);
 };
 
-struct Data {
+struct Pixel {
     unsigned char BLUE;
     unsigned char GREEN;
     unsigned char RED;
 
-    Data();
-    Data(unsigned char BLUE, unsigned char GREEN, unsigned char RED);
+    Pixel();
+    Pixel(unsigned char BLUE, unsigned char GREEN, unsigned char RED);
+
+    unsigned char GetBlue();
+    unsigned char GetGreen();
+    unsigned char GetRed();
+
+    Pixel operator *(Pixel other);
 
     void Display();
 };
 
 struct Image {
     Header header;
-    vector<Data> pixelData;
+    vector<Pixel> pixels;
 
     Image();
     void ReadTGA(const string& file);
     void Display();
+    void Multiply(Image& upperLayer, Image& lowerLayer);
+    int PixelSize();
 };
