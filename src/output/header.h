@@ -9,8 +9,6 @@
 
 using namespace std;
 
-#ifndef IMAGE_PROCESSING_SPRING_2024_HEADER_H
-#define IMAGE_PROCESSING_SPRING_2024_HEADER_H
 struct Header {
     char id_length; //length of image id
     char color_map_type; //is color map present?
@@ -28,6 +26,7 @@ struct Header {
     short getWidth();
     short getHeight();
 
+    void Display();
 
     Header();
     Header(char id_length, char color_map_type, char image_type, short color_map_origin, short color_map_length, char color_map_depth,
@@ -38,6 +37,11 @@ struct Data {
     unsigned char BLUE;
     unsigned char GREEN;
     unsigned char RED;
+
+    Data();
+    Data(unsigned char BLUE, unsigned char GREEN, unsigned char RED);
+
+    void Display();
 };
 
 struct Image {
@@ -45,10 +49,6 @@ struct Image {
     vector<Data> pixelData;
 
     Image();
-    Image(Header header, vector<Data> pixelData);
-    Image ReadTGA(const string& path);
+    void ReadTGA(const string& file);
+    void Display();
 };
-
-
-
-#endif //IMAGE_PROCESSING_SPRING_2024_HEADER_H

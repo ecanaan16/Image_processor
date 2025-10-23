@@ -46,18 +46,51 @@ short Header::getWidth() {
     return image_width;
 }
 
+void Header::Display() {
+    cout << "id_length= " << (int)id_length << endl;
+    cout << "color_map_type= " << (int)color_map_type << endl;
+    cout << "image_type= " << (int)image_type << endl;
+    cout << "color_map_origin= " << (int) color_map_origin << endl;
+    cout << "color_map_length= " << (int)color_map_length << endl;
+    cout << "color_map_depth= " << (int)color_map_depth << endl;
+    cout << "x_origin= " << (int)x_origin << endl;
+    cout << "y_origin= " << (int)y_origin << endl;
+    cout << "image_width= " << (int)image_width << endl;
+    cout << "image_height= " << (int)image_height << endl;
+    cout << "pixel_depth= " << (int)pixel_depth << endl;
+    cout << "image_descriptor= " << (int)image_descriptor << endl;
+}
+
+Data::Data() {
+    RED = 0;
+    BLUE = 0;
+    GREEN = 0;
+}
+
+Data::Data(unsigned char BLUE, unsigned char GREEN, unsigned char RED) {
+    this->BLUE = BLUE;
+    this->GREEN = GREEN;
+    this->RED = RED;
+}
+
+void Data::Display() {
+    cout << "B: " << (int)BLUE << endl;
+    cout << "G: " << (int)GREEN << endl;
+    cout << "R: " << (int)RED << endl;
+}
+
 Image::Image() {
     header = Header();
 }
 
-Image Image::ReadTGA(const string& path) {
+void Image::ReadTGA(const string& path) {
     ifstream file(path, ios_base::binary);
 
-    Image image;
     if (!file.is_open()) {
         cerr << "Error: Input file '"<< path << "' not found." << endl;
-        return image;
+        return;
     }
+
     char id_length;
     file.read(reinterpret_cast<char*>(&id_length), sizeof(id_length));
     char color_map_type;
@@ -88,7 +121,7 @@ Image Image::ReadTGA(const string& path) {
 
     if (header.getWidth() <=0 || header.getHeight() <=0) {
         cerr << "Error: Invalid image dimensions." << endl;
-        return image;
+        return;
     }
 
     for (int i = 0; i < (header.getHeight()*header.getWidth()); i++) {
@@ -99,6 +132,15 @@ Image Image::ReadTGA(const string& path) {
         char Red;
         file.read(reinterpret_cast<char*>(&Red), sizeof(Red));
         Data pixel = Data(Blue, Green, Red);
-    }
 
+        pixelData.push_back(pixel);
+    }
+}
+
+void Image::Display() {
+    header.Display();
+    for (int i = 0; i < pixelData.size(); i++) {
+        pixelData[i].Display();
+        cout << endl;
+    }
 }
