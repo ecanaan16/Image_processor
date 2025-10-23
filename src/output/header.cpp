@@ -91,4 +91,14 @@ Image Image::ReadTGA(const string& path) {
         return image;
     }
 
+    for (int i = 0; i < (header.getHeight()*header.getWidth()); i++) {
+        char Blue;
+        file.read(reinterpret_cast<char*>(&Blue), sizeof(Blue));
+        char Green;
+        file.read(reinterpret_cast<char*>(&Green), sizeof(Green));
+        char Red;
+        file.read(reinterpret_cast<char*>(&Red), sizeof(Red));
+        Data pixel = Data(Blue, Green, Red);
+    }
+
 }
