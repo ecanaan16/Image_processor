@@ -45,7 +45,9 @@ struct Pixel {
     unsigned char GetGreen();
     unsigned char GetRed();
 
+
     Pixel operator *(Pixel other);
+    Pixel operator -(Pixel other);
 
     void Display();
 };
@@ -57,6 +59,8 @@ struct Image {
     Image();
     void ReadTGA(const string& file);
     void Display();
+
     void Multiply(Image& upperLayer, Image& lowerLayer);
-    int PixelSize();
+    void Subtract(Image& upperLayer, Image& lowerLayer);
+    int GetPixelSize();
 };

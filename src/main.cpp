@@ -17,6 +17,7 @@ int main() {
 
     Image blend = Image();
     blend.Multiply(topLayer, bottomLayer);
+
     blend.Display();
 
     return 0;

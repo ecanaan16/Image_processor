@@ -85,6 +85,7 @@ unsigned char Pixel::GetRed() {
     return RED;
 }
 
+
 Pixel Pixel::operator*(Pixel other) {
     vector<float> unnormalized;
     vector<unsigned char> normalized;
@@ -108,6 +109,11 @@ Pixel Pixel::operator*(Pixel other) {
     return pixel;
 }
 
+Pixel Pixel::operator-(Pixel other) {
+    return Pixel(BLUE - other.BLUE, GREEN - other.GREEN, RED - other.RED);
+}
+
+
 void Pixel::Display() {
     cout << "B: " << (int)BLUE << endl;
     cout << "G: " << (int)GREEN << endl;
@@ -118,7 +124,7 @@ Image::Image() {
     header = Header();
 }
 
-int Image::PixelSize() {
+int Image::GetPixelSize() {
     return pixels.size();
 }
 
@@ -179,11 +185,23 @@ void Image::ReadTGA(const string& path) {
 void Image::Multiply(Image& topLayer, Image& bottomLayer) {
     Header header = Header();
 
-    for (int i = 0; i < topLayer.PixelSize(); i++) {
+    for (int i = 0; i < topLayer.GetPixelSize(); i++) {
         Pixel pixel1 = topLayer.pixels[i];
         Pixel pixel2 = bottomLayer.pixels[i];
 
         Pixel blended = pixel1 * pixel2;
+        pixels.push_back(blended);
+    }
+}
+
+void Image::Subtract(Image& topLayer, Image& bottomLayer) {
+    Header header = Header();
+
+    for (int i = 0; i < topLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = topLayer.pixels[i];
+        Pixel pixel2 = bottomLayer.pixels[i];
+
+        Pixel blended = pixel1 - pixel2;
         pixels.push_back(blended);
     }
 }
