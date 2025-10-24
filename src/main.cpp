@@ -16,7 +16,7 @@ int main() {
     bottomLayer.ReadTGA(pattern1);
 
     Image blend = Image();
-    blend.Multiply(topLayer, bottomLayer);
+    blend.Screen(topLayer, bottomLayer);
 
     blend.Display();
 

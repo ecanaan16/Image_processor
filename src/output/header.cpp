@@ -85,15 +85,8 @@ unsigned char Pixel::GetRed() {
     return RED;
 }
 
-
-Pixel Pixel::operator*(Pixel other) {
-    vector<float> unnormalized;
+Pixel Pixel::Normalize(vector<float> unnormalized) {
     vector<unsigned char> normalized;
-
-    unnormalized.push_back((BLUE/255.0) * ((other.BLUE)/255.0));
-    unnormalized.push_back((GREEN/255.0) * ((other.GREEN)/255.0));
-    unnormalized.push_back((RED/255.0) * ((other.RED)/255.0));
-
     for (int i = 0; i < unnormalized.size(); i++) {
         if (unnormalized[i] > 1) {
             normalized.push_back((unsigned char)((1.0 * 255) + 0.5f));
@@ -105,14 +98,34 @@ Pixel Pixel::operator*(Pixel other) {
             normalized.push_back((unsigned char)((unnormalized[i] * 255) + 0.5f));
         }
     }
-    Pixel pixel(normalized[0], normalized[1], normalized[2]);
-    return pixel;
+    return Pixel(normalized[0], normalized[1], normalized[2]);
 }
 
-Pixel Pixel::operator-(Pixel other) {
+Pixel Pixel::operator*(Pixel& other) {
+    vector<float> unnormalized;
+
+    unnormalized.push_back((BLUE/255.0) * ((other.BLUE)/255.0));
+    unnormalized.push_back((GREEN/255.0) * ((other.GREEN)/255.0));
+    unnormalized.push_back((RED/255.0) * ((other.RED)/255.0));
+
+    return Normalize(unnormalized);
+}
+
+Pixel Pixel::operator-(Pixel& other) {
     return Pixel(BLUE - other.BLUE, GREEN - other.GREEN, RED - other.RED);
 }
 
+Pixel Pixel::ScreenFormula(Pixel& lowerPixel) {
+
+    vector<float> unnormalized;
+
+
+    unnormalized.push_back(1-((1-(BLUE/255.0)) * (1-(lowerPixel.BLUE)/255.0)));
+    unnormalized.push_back(1-((1-(GREEN/255.0)) * (1-(lowerPixel.GREEN)/255.0)));
+    unnormalized.push_back(1-((1-(RED/255.0)) * (1-(lowerPixel.RED)/255.0)));
+
+    return Normalize(unnormalized);
+}
 
 void Pixel::Display() {
     cout << "B: " << (int)BLUE << endl;
@@ -182,26 +195,40 @@ void Image::ReadTGA(const string& path) {
     }
 }
 
-void Image::Multiply(Image& topLayer, Image& bottomLayer) {
+void Image::Multiply(Image& upperLayer, Image& lowerLayer) {
     Header header = Header();
 
-    for (int i = 0; i < topLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = topLayer.pixels[i];
-        Pixel pixel2 = bottomLayer.pixels[i];
+    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = upperLayer.pixels[i];
+        Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 * pixel2;
         pixels.push_back(blended);
     }
 }
 
-void Image::Subtract(Image& topLayer, Image& bottomLayer) {
+void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
     Header header = Header();
 
-    for (int i = 0; i < topLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = topLayer.pixels[i];
-        Pixel pixel2 = bottomLayer.pixels[i];
+    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = upperLayer.pixels[i];
+        Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 - pixel2;
+        pixels.push_back(blended);
+    }
+}
+
+void Image::Screen(Image& upperLayer, Image& lowerLayer) {
+    Header header = Header();
+    header.Display();
+    cout << upperLayer.GetPixelSize() << endl;
+    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = upperLayer.pixels[i];
+        Pixel pixel2 = lowerLayer.pixels[i];
+
+        Pixel blended = pixel1.ScreenFormula(pixel2);
+        blended.Display();
         pixels.push_back(blended);
     }
 }

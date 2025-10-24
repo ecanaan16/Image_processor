@@ -45,9 +45,11 @@ struct Pixel {
     unsigned char GetGreen();
     unsigned char GetRed();
 
+    Pixel Normalize(vector<float> unnormalized);
 
-    Pixel operator *(Pixel other);
-    Pixel operator -(Pixel other);
+    Pixel operator *(Pixel& other);
+    Pixel operator -(Pixel& other);
+    Pixel ScreenFormula(Pixel& lowerPixel);
 
     void Display();
 };
@@ -62,5 +64,8 @@ struct Image {
 
     void Multiply(Image& upperLayer, Image& lowerLayer);
     void Subtract(Image& upperLayer, Image& lowerLayer);
+    void Screen(Image& upperLayer, Image& lowerLayer);
+
+
     int GetPixelSize();
 };
