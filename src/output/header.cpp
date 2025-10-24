@@ -123,12 +123,47 @@ Pixel Pixel::operator-(Pixel& other) {
 Pixel Pixel::ScreenFormula(Pixel& lowerPixel) {
 
     vector<float> unnormalized;
-
-
     unnormalized.push_back(1-((1-(BLUE/255.0)) * (1-(lowerPixel.BLUE)/255.0)));
     unnormalized.push_back(1-((1-(GREEN/255.0)) * (1-(lowerPixel.GREEN)/255.0)));
     unnormalized.push_back(1-((1-(RED/255.0)) * (1-(lowerPixel.RED)/255.0)));
 
+    return Normalize(unnormalized);
+}
+
+float Pixel::Overlay1(float channel1, float channel2) {
+    return 2* (channel1/255.0 *channel2);
+}
+
+float Pixel::Overlay2(float channel1, float channel2) {
+    return 1- (2 * (1- channel1/255.0) * channel2);
+}
+
+Pixel Pixel::OverlayFormula(Pixel& pixel2) {
+    vector<float> intermediate;
+    vector<float> unnormalized;
+
+    intermediate.push_back(pixel2.BLUE/255.0);
+    intermediate.push_back(pixel2.GREEN/255.0);
+    intermediate.push_back(pixel2.RED/255.0);
+
+    if (pixel2.BLUE/255.0 <= 0.5) {
+        unnormalized.push_back(Overlay1(BLUE,intermediate[0]));
+    }
+    else {
+        unnormalized.push_back(Overlay2(BLUE, intermediate[0]));
+    }
+    if (pixel2.GREEN/255.0 <= 0.5) {
+        unnormalized.push_back(Overlay1(GREEN, intermediate[1]));
+    }
+    else {
+        unnormalized.push_back(Overlay2(GREEN, intermediate[1]));
+    }
+    if (pixel2.RED/255.0 <= 0.5) {
+        unnormalized.push_back(Overlay1(RED, intermediate[2]));
+    }
+    else {
+        unnormalized.push_back(Overlay2(RED, intermediate[2]));
+    }
     return Normalize(unnormalized);
 }
 
@@ -237,18 +272,24 @@ void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
 
 void Image::Screen(Image& upperLayer, Image& lowerLayer) {
     Header header = Header();
-    header.Display();
-    cout << upperLayer.GetPixelSize() << endl;
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1.ScreenFormula(pixel2);
-        blended.Display();
         pixels.push_back(blended);
     }
 }
 
+void Image::Overlay(Image& upperLayer, Image& lowerLayer) {
+    Header header = Header();
+    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = upperLayer.pixels[i];
+        Pixel pixel2 = lowerLayer.pixels[i];
+        Pixel blended = pixel1.OverlayFormula(pixel2);
+        pixels.push_back(blended);
+    }
+}
 
 void Image::Display() {
     header.Display();

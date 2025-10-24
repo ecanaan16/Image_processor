@@ -51,6 +51,10 @@ struct Pixel {
     Pixel operator +(Pixel& other);
     Pixel operator -(Pixel& other);
     Pixel ScreenFormula(Pixel& lowerPixel);
+    Pixel OverlayFormula(Pixel& pixel2);
+
+    float Overlay1(float channel1, float channel2);
+    float Overlay2(float channel1, float channel2);
 
     void Display();
 };
@@ -68,7 +72,6 @@ struct Image {
     void Subtract(Image& upperLayer, Image& lowerLayer);
     void Screen(Image& upperLayer, Image& lowerLayer);
     void Overlay(Image& upperLayer, Image& lowerLayer);
-
 
 
     int GetPixelSize();
