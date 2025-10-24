@@ -111,6 +111,11 @@ Pixel Pixel::operator*(Pixel& other) {
     return Normalize(unnormalized);
 }
 
+Pixel Pixel::operator+(Pixel& other) {
+    return Pixel(BLUE + other.BLUE, GREEN + other.GREEN, RED + other.RED);
+
+}
+
 Pixel Pixel::operator-(Pixel& other) {
     return Pixel(BLUE - other.BLUE, GREEN - other.GREEN, RED - other.RED);
 }
@@ -207,6 +212,17 @@ void Image::Multiply(Image& upperLayer, Image& lowerLayer) {
     }
 }
 
+void Image::Add(Image& upperLayer, Image& lowerLayer) {
+    Header header = Header();
+    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
+        Pixel pixel1 = upperLayer.pixels[i];
+        Pixel pixel2 = lowerLayer.pixels[i];
+
+        Pixel blended = pixel1 + pixel2;
+        pixels.push_back(blended);
+    }
+}
+
 void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
     Header header = Header();
 
@@ -232,6 +248,7 @@ void Image::Screen(Image& upperLayer, Image& lowerLayer) {
         pixels.push_back(blended);
     }
 }
+
 
 void Image::Display() {
     header.Display();
