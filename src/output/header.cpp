@@ -292,6 +292,45 @@ void Image::Add(Image& upperLayer, Image& lowerLayer) {
     }
 }
 
+void Image::AddGreenChannel(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].GREEN + num > 255) {
+            pixels[i].GREEN = 255;
+        }
+        else {
+            pixels[i].GREEN += num;
+        }
+    }
+}
+
+void Image::ScaleRed(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].RED * num > 255){
+            pixels[i].RED = 255;
+        }
+        else if (pixels[i].RED * num < 0) {
+            pixels[i].RED = 0;
+        }
+        else {
+            pixels[i].RED *= num;
+        }
+    }
+}
+
+void Image::ScaleBlue(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].BLUE * num > 1) {
+            pixels[i].BLUE = 255;
+        }
+        else if (pixels[i].BLUE * num < 0) {
+            pixels[i].BLUE = 0;
+        }
+        else {
+            pixels[i].BLUE *= num;
+        }
+    }
+}
+
 void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
     header = upperLayer.header;
 

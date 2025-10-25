@@ -7,14 +7,14 @@ using namespace std;
 int main() {
 
     //task one
-    Image combined1 = Image();
+     Image combined1 = Image();
 
-    Image layer1 = Image();
-    layer1.ReadTGA("input/layer1.tga");
+     Image layer1 = Image();
+     layer1.ReadTGA("input/layer1.tga");
 
 
-    Image pattern1 = Image();
-    pattern1.ReadTGA("input/pattern1.tga");
+     Image pattern1 = Image();
+     pattern1.ReadTGA("input/pattern1.tga");
 
     combined1.Multiply(layer1, pattern1);
     combined1.WriteTGA("output/task1.tga");
@@ -63,6 +63,21 @@ int main() {
     Image combined7 = Image();
     combined7.Overlay(layer1, pattern1);
     combined7.WriteTGA("output/task5.tga");
+
+    //task 6
+    car.AddGreenChannel(200);
+    car.WriteTGA("output/task6.tga");
+
+    //task 7
+    Image car2 = Image();
+    car2.ReadTGA("input/car.tga");
+
+
+    car2.ScaleRed(4);
+    car2.ScaleBlue(0);
+
+    car2.WriteTGA("output/task7.tga");
+
 
     return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
