@@ -112,13 +112,49 @@ Pixel Pixel::operator*(Pixel& other) {
 }
 
 Pixel Pixel::operator+(Pixel& other) {
-    return Pixel(BLUE + other.BLUE, GREEN + other.GREEN, RED + other.RED);
+    vector<char> unnormalized;
+    vector<unsigned char> normalized;
 
+    unnormalized.push_back((BLUE + other.BLUE));
+    unnormalized.push_back((GREEN + other.GREEN));
+    unnormalized.push_back((RED + other.RED));
+
+    for (int i = 0; i < unnormalized.size(); i++) {
+        if (unnormalized[i] > 255) {
+            normalized.push_back(255);
+        }
+        else if (unnormalized[i] < 0) {
+            normalized.push_back(0);
+        }
+        else {
+            normalized.push_back(unnormalized[i]);
+        }
+    }
+    return Pixel(normalized[0], normalized[1], normalized[2]);
 }
 
 Pixel Pixel::operator-(Pixel& other) {
-    return Pixel(BLUE - other.BLUE, GREEN - other.GREEN, RED - other.RED);
+    vector<float> unnormalized;
+    vector<unsigned char> normalized;
+
+    unnormalized.push_back((BLUE - other.BLUE));
+    unnormalized.push_back((GREEN - other.GREEN));
+    unnormalized.push_back((RED - other.RED));
+
+    for (int i = 0; i < unnormalized.size(); i++) {
+        if (unnormalized[i] > 255) {
+            normalized.push_back(255);
+        }
+        else if (unnormalized[i] < 0) {
+            normalized.push_back(0);
+        }
+        else {
+            normalized.push_back((char)unnormalized[i]);
+        }
+    }
+    return Pixel(normalized[0], normalized[1], normalized[2]);
 }
+
 
 Pixel Pixel::ScreenFormula(Pixel& lowerPixel) {
 
@@ -189,33 +225,31 @@ void Image::ReadTGA(const string& path) {
         return;
     }
 
-    char id_length;
-    file.read(reinterpret_cast<char*>(&id_length), sizeof(id_length));
-    char color_map_type;
-    file.read(reinterpret_cast<char*>(&color_map_type), sizeof(color_map_type));
-    char image_type;
-    file.read(reinterpret_cast<char*>(&image_type), sizeof(image_type));
-    short color_map_origin;
-    file.read(reinterpret_cast<char*>(&color_map_origin), sizeof(color_map_origin));
-    short color_map_length;
-    file.read(reinterpret_cast<char*>(&color_map_length), sizeof(color_map_length));
-    char color_map_depth;
-    file.read(reinterpret_cast<char*>(&color_map_depth), sizeof(color_map_depth));
-    short x_origin;
-    file.read(reinterpret_cast<char*>(&x_origin), sizeof(x_origin));
-    short y_origin;
-    file.read(reinterpret_cast<char*>(&y_origin), sizeof(y_origin));
-    short image_width;
-    file.read(reinterpret_cast<char*>(&image_width), sizeof(image_width));
-    short image_height;
-    file.read(reinterpret_cast<char*>(&image_height), sizeof(image_height));
-    char pixel_depth;
-    file.read(reinterpret_cast<char*>(&pixel_depth), sizeof(pixel_depth));
-    char image_descriptor;
-    file.read(reinterpret_cast<char*>(&image_descriptor), sizeof(image_descriptor));
+    file.read(reinterpret_cast<char*>(&header.id_length), sizeof(header.id_length));
 
-    header = Header(id_length, color_map_type, image_type, color_map_origin, color_map_length, color_map_depth,
-        x_origin, y_origin, image_width, image_height, pixel_depth, image_descriptor);
+    file.read(reinterpret_cast<char*>(&header.color_map_type), sizeof(header.color_map_type));
+
+    file.read(reinterpret_cast<char*>(&header.image_type), sizeof(header.image_type));
+
+    file.read(reinterpret_cast<char*>(&header.color_map_origin), sizeof(header.color_map_origin));
+
+    file.read(reinterpret_cast<char*>(&header.color_map_length), sizeof(header.color_map_length));
+
+    file.read(reinterpret_cast<char*>(&header.color_map_depth), sizeof(header.color_map_depth));
+
+    file.read(reinterpret_cast<char*>(&header.x_origin), sizeof(header.x_origin));
+
+    file.read(reinterpret_cast<char*>(&header.y_origin), sizeof(header.y_origin));
+
+    file.read(reinterpret_cast<char*>(&header.image_width), sizeof(header.image_width));
+
+    file.read(reinterpret_cast<char*>(&header.image_height), sizeof(header.image_height));
+
+    file.read(reinterpret_cast<char*>(&header.pixel_depth), sizeof(header.pixel_depth));
+
+    file.read(reinterpret_cast<char*>(&header.image_descriptor), sizeof(header.image_descriptor));
+
+    //header.Display();
 
     if (header.getWidth() <=0 || header.getHeight() <=0) {
         cerr << "Error: Invalid image dimensions." << endl;
@@ -236,7 +270,7 @@ void Image::ReadTGA(const string& path) {
 }
 
 void Image::Multiply(Image& upperLayer, Image& lowerLayer) {
-    Header header = Header();
+    header = upperLayer.header;
 
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
@@ -248,7 +282,7 @@ void Image::Multiply(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::Add(Image& upperLayer, Image& lowerLayer) {
-    Header header = Header();
+    header = upperLayer.header;
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
@@ -259,7 +293,7 @@ void Image::Add(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
-    Header header = Header();
+    header = upperLayer.header;
 
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
@@ -271,7 +305,7 @@ void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::Screen(Image& upperLayer, Image& lowerLayer) {
-    Header header = Header();
+    header = upperLayer.header;
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
@@ -282,7 +316,7 @@ void Image::Screen(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::Overlay(Image& upperLayer, Image& lowerLayer) {
-    Header header = Header();
+    header = upperLayer.header;
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
@@ -292,9 +326,49 @@ void Image::Overlay(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::Display() {
-    header.Display();
+   // header.Display();
     for (int i = 0; i < pixels.size(); i++) {
         pixels[i].Display();
         cout << endl;
     }
+    header.Display();
+
+}
+
+void Image::WriteTGA(const string& path) {
+    ofstream file(path, ios_base::binary);
+
+    file.write(reinterpret_cast<char*>(&header.id_length), sizeof(header.id_length));
+
+    file.write(reinterpret_cast<char*>(&header.color_map_type), sizeof(header.color_map_type));
+
+    file.write(reinterpret_cast<char*>(&header.image_type), sizeof(header.image_type));
+
+    file.write(reinterpret_cast<char*>(&header.color_map_origin), sizeof(header.color_map_origin));
+
+    file.write(reinterpret_cast<char*>(&header.color_map_length), sizeof(header.color_map_length));
+
+    file.write(reinterpret_cast<char*>(&header.color_map_depth), sizeof(header.color_map_depth));
+
+    file.write(reinterpret_cast<char*>(&header.x_origin), sizeof(header.x_origin));
+
+    file.write(reinterpret_cast<char*>(&header.y_origin), sizeof(header.y_origin));
+
+    file.write(reinterpret_cast<char*>(&header.image_width), sizeof(header.image_width));
+
+    file.write(reinterpret_cast<char*>(&header.image_height), sizeof(header.image_height));
+
+    file.write(reinterpret_cast<char*>(&header.pixel_depth), sizeof(header.pixel_depth));
+
+    file.write(reinterpret_cast<char*>(&header.image_descriptor), sizeof(header.image_descriptor));
+
+    for (int i = 0; i < (header.getHeight()*header.getWidth()); i++) {
+
+        file.write(reinterpret_cast<char*>(&pixels[i].BLUE), sizeof(pixels[i].BLUE));
+
+        file.write(reinterpret_cast<char*>(&pixels[i].GREEN), sizeof(pixels[i].GREEN));
+
+        file.write(reinterpret_cast<char*>(&pixels[i].RED), sizeof(pixels[i].RED));
+    }
+
 }

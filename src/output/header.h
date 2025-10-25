@@ -72,6 +72,7 @@ struct Image {
     void Subtract(Image& upperLayer, Image& lowerLayer);
     void Screen(Image& upperLayer, Image& lowerLayer);
     void Overlay(Image& upperLayer, Image& lowerLayer);
+    void WriteTGA(const string& file);
 
 
     int GetPixelSize();
