@@ -364,12 +364,50 @@ void Image::Overlay(Image& upperLayer, Image& lowerLayer) {
     }
 }
 
+void Image::RedChannel() {
+    for (int i = 0; i < pixels.size(); i++) {
+        pixels[i].BLUE = pixels[i].RED;
+        pixels[i].GREEN = pixels[i].RED;
+    }
+}
+
+void Image::BlueChannel() {
+    for (int i = 0; i < pixels.size(); i++) {
+        pixels[i].RED = pixels[i].BLUE;
+        pixels[i].GREEN = pixels[i].BLUE;
+    }
+}
+
+void Image::GreenChannel() {
+    for (int i = 0; i < pixels.size(); i++) {
+        pixels[i].BLUE = pixels[i].GREEN;
+        pixels[i].RED = pixels[i].GREEN;
+    }
+}
+
+void Image::ChannelCombination(Image &blueChannel, Image &greenChannel, Image &redChannel) {
+    header = blueChannel.header;
+    for (int i = 0; i < blueChannel.GetPixelSize(); i++) {
+        Pixel pixel = Pixel(blueChannel.pixels[i].BLUE, greenChannel.pixels[i].GREEN, redChannel.pixels[i].RED);
+        pixels.push_back(pixel);
+    }
+}
+
+void Image::UpsideDown(Image& other) {
+    header = other.header;
+    for (int i = other.pixels.size() - 1; i >= 0; i--) {
+         pixels.push_back(other.pixels[i]);
+    }
+}
+
+
 void Image::Display() {
    // header.Display();
-    for (int i = 0; i < pixels.size(); i++) {
-        pixels[i].Display();
-        cout << endl;
-    }
+    // for (int i = 0; i < pixels.size(); i++) {
+    //     pixels[i].Display();
+    //     cout << endl;
+    // }
+
     header.Display();
 
 }
@@ -400,6 +438,7 @@ void Image::WriteTGA(const string& path) {
     file.write(reinterpret_cast<char*>(&header.pixel_depth), sizeof(header.pixel_depth));
 
     file.write(reinterpret_cast<char*>(&header.image_descriptor), sizeof(header.image_descriptor));
+
 
     for (int i = 0; i < (header.getHeight()*header.getWidth()); i++) {
 

@@ -72,12 +72,53 @@ int main() {
     Image car2 = Image();
     car2.ReadTGA("input/car.tga");
 
-
     car2.ScaleRed(4);
     car2.ScaleBlue(0);
 
     car2.WriteTGA("output/task7.tga");
 
+    //task 8
+    Image car3 = Image();
+    car3.ReadTGA("input/car.tga");
+
+    Image redChannel = car3;
+    redChannel.RedChannel();
+    redChannel.WriteTGA("output/task8r.tga");
+
+    Image blueChannel = car3;
+    blueChannel.BlueChannel();
+    blueChannel.WriteTGA("output/task8b.tga");
+
+    Image greenChannel = car3;
+    greenChannel.GreenChannel();
+    greenChannel.WriteTGA("output/task8g.tga");
+
+    //task 9
+    Image layerRed = Image();
+    layerRed.ReadTGA("input/layer_red.tga");
+
+
+    Image layerBlue = Image();
+    layerBlue.ReadTGA("input/layer_blue.tga");
+
+
+    Image layerGreen = Image();
+    layerGreen.ReadTGA("input/layer_green.tga");
+
+    Image combined8 = Image();
+    combined8.ChannelCombination(layerBlue, layerGreen, layerRed);
+    combined8.WriteTGA("output/task9.tga");
+
+    //task 10
+    Image text2 = Image();
+
+    text2.ReadTGA("input/text2.tga");
+
+    Image flipped = Image();
+    flipped.UpsideDown(text2);
+
+
+    flipped.WriteTGA("output/task10.tga");
 
     return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.

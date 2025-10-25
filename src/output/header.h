@@ -79,6 +79,13 @@ struct Image {
     void Overlay(Image& upperLayer, Image& lowerLayer);
     void WriteTGA(const string& file);
 
+    void RedChannel();
+    void BlueChannel();
+    void GreenChannel();
+
+    void ChannelCombination(Image& blueChannel, Image& greenChannel, Image& redChannel);
+
+    void UpsideDown(Image& other);
 
     int GetPixelSize();
 };
