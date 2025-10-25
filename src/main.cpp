@@ -17,7 +17,7 @@ int main() {
     pattern1.ReadTGA("input/pattern1.tga");
 
     combined1.Multiply(layer1, pattern1);
-    combined1.WriteTGA("output/combined1.tga");
+    combined1.WriteTGA("output/task1.tga");
 
 
     //task two
@@ -31,11 +31,38 @@ int main() {
 
     combined2.Subtract(car, layer2);
     //combined2.Display();
-    combined2.WriteTGA("output/combined2.tga");
+    combined2.WriteTGA("output/task2.tga");
 
     //task 3
+    Image pattern2 = Image();
+    pattern2.ReadTGA("input/pattern2.tga");
 
+    Image combined3 = Image();
+    combined3.Multiply(layer1, pattern2);
 
+    Image text = Image();
+    text.ReadTGA("input/text.tga");
+
+    Image combined4 = Image();
+    combined4.Screen(combined3, text);
+    //combined4.Display();
+    combined4.WriteTGA("output/task3.tga");
+
+    //task 4
+    Image circles = Image();
+    circles.ReadTGA("input/circles.tga");
+    Image combined5 = Image();
+
+    combined5.Multiply(layer2, circles);
+
+    Image combined6 = Image();
+    combined6.Subtract(combined5, pattern2);
+    combined6.WriteTGA("output/task4.tga");
+
+    //task 5
+    Image combined7 = Image();
+    combined7.Overlay(layer1, pattern1);
+    combined7.WriteTGA("output/task5.tga");
 
     return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.

@@ -171,7 +171,7 @@ float Pixel::Overlay1(float channel1, float channel2) {
 }
 
 float Pixel::Overlay2(float channel1, float channel2) {
-    return 1- (2 * (1- channel1/255.0) * channel2);
+    return 1- (2 * (1- channel1/255.0) * (1-channel2));
 }
 
 Pixel Pixel::OverlayFormula(Pixel& pixel2) {
@@ -182,19 +182,19 @@ Pixel Pixel::OverlayFormula(Pixel& pixel2) {
     intermediate.push_back(pixel2.GREEN/255.0);
     intermediate.push_back(pixel2.RED/255.0);
 
-    if (pixel2.BLUE/255.0 <= 0.5) {
+    if (intermediate[0]<= 0.5) {
         unnormalized.push_back(Overlay1(BLUE,intermediate[0]));
     }
     else {
         unnormalized.push_back(Overlay2(BLUE, intermediate[0]));
     }
-    if (pixel2.GREEN/255.0 <= 0.5) {
+    if (intermediate[1] <= 0.5) {
         unnormalized.push_back(Overlay1(GREEN, intermediate[1]));
     }
     else {
         unnormalized.push_back(Overlay2(GREEN, intermediate[1]));
     }
-    if (pixel2.RED/255.0 <= 0.5) {
+    if (intermediate[2] <= 0.5) {
         unnormalized.push_back(Overlay1(RED, intermediate[2]));
     }
     else {
