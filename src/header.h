@@ -88,7 +88,7 @@ struct Image {
 
     void ChannelCombination(Image& blueChannel, Image& greenChannel, Image& redChannel);
 
-    void UpsideDown(Image& other);
+    void UpsideDown();
 
     int GetPixelSize();
 };

@@ -429,10 +429,9 @@ void Image::ChannelCombination(Image &blueChannel, Image &greenChannel, Image &r
     }
 }
 
-void Image::UpsideDown(Image& other) {
-    header = other.header;
-    for (int i = other.pixels.size() - 1; i >= 0; i--) {
-         pixels.push_back(other.pixels[i]);
+void Image::UpsideDown() {
+    for (int i = pixels.size() - 1; i >= 0; i--) {
+         pixels.push_back(pixels[i]);
     }
 }
 

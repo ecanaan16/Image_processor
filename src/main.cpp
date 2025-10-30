@@ -5,104 +5,170 @@
 
 #include "header.h"
 using namespace std;
+
 int main(int argc, const char* argv[]) {
     vector<string> args;
-    vector<string> methods = {"Multiply"};
+    vector<string> methods = {
+        "multiply", "subtract", "overlay", "screen",
+    "combine", "flip", "onlyred", "onlyblue", "onlygreen",
+    "addred", "addblue", "addgreen", "scalered", "scaleblue",
+    "scalegreen"};
     Image trackingImage = Image();
 
-    for (int i = 1; i < argc; i++) {
-        args.push_back(argv[i]);
-    }
 
-    if (argc == 1 || args[0] == "--help") {
-        cout << "Project 2: Image Processing, Fall 2023" << endl;
-        cout << "Usage:" << endl;
-        cout << "\t" << argv[0] << " [output]";
-        cout << " [method] [...]" << endl;
-    }
+        for (int i = 1; i < argc; i++) {
+            args.push_back(argv[i]);
+        }
 
-    else if (args[0].find(".tga") == string::npos) {
-        cout << "Invalid file name." << endl;
-    }
+        if (argc == 1 || args[0] == "--help") {
+            cout << "Project 2: Image Processing, Fall 2023" << endl;
+            cout << "Usage:" << endl;
+            cout << "\t" << argv[0] << " [output]";
+            cout << " [method] [...]" << endl;
+        }
 
-    else if (find(methods.begin(), methods.end(),args[2]) != string::npos) {
-        cout << "Invalid method name.";
-    }
-
-    else if (args[1].find(".tga") == string::npos) {
-        cout << "Invalid argument, invalid file name.";
-    }
-
-    else {
-        ifstream file(args[1], ios::binary);
-        if (!file.is_open()) {
+        else if (args[0].find(".tga") == string::npos) {
             cout << "Invalid file name." << endl;
         }
-        else {
-            if (args[2] == "multiply") {
-                Image upperLayer = Image();
-                upperLayer.ReadTGA(args[1]);
 
-                Image lowerLayer = Image();
-                lowerLayer.ReadTGA(args[3]);
-                trackingImage.Multiply(upperLayer, lowerLayer);
-            }
-
-            else if (args[2] == "subtract") {
-                Image upperLayer = Image();
-                upperLayer.ReadTGA(args[1]);
-
-                Image lowerLayer = Image();
-                lowerLayer.ReadTGA(args[3]);
-                trackingImage.Subtract(upperLayer, lowerLayer);
-            }
-
-            else if (args[2] == "overlay") {
-                Image upperLayer = Image();
-                upperLayer.ReadTGA(args[1]);
-
-                Image lowerLayer = Image();
-                lowerLayer.ReadTGA(args[3]);
-                trackingImage.Overlay(upperLayer, lowerLayer);
-            }
-
-            else if (args[2] == "screen") {
-                Image upperLayer = Image();
-                upperLayer.ReadTGA(args[1]);
-
-                Image lowerLayer = Image();
-                lowerLayer.ReadTGA(args[3]);
-                trackingImage.Screen(upperLayer, lowerLayer);
-            }
-
-            else if (args[2] == "combine") {
-                Image blueChannel = Image();
-                blueChannel.ReadTGA(args[1]);
-
-                Image greenChannel = Image();
-                greenChannel.ReadTGA(args[3]);
-
-                Image redChannel = Image();
-                redChannel.ReadTGA(args[4]);
-
-                trackingImage.ChannelCombination(blueChannel, greenChannel, redChannel);
-            }
-
-            else if (args[2] == "flip") {
-                Image image = Image();
-                image.ReadTGA(args[1]);
-                trackingImage.UpsideDown(image);
-            }
-
-
-
-
-
+        else if (find(methods.begin(), methods.end(),args[1]) == methods.end()) {
+            cout << "Invalid method name.";
         }
 
+        else if (args[0].find(".tga") == string::npos) {
+            cout << "Invalid argument, invalid file name.";
+        }
+
+        else {
+            ifstream file(args[0], ios_base::binary);
+            if (!file.is_open()) {
+                cout << "Hello there" << endl;
+            }
+
+            else {
+                if (args[1] == "multiply") {
+                    Image upperLayer = Image();
+                    upperLayer.ReadTGA(args[0]);
+
+                    Image lowerLayer = Image();
+                    lowerLayer.ReadTGA(args[2]);
+                    trackingImage.Multiply(upperLayer, lowerLayer);
+                    trackingImage.WriteTGA("output.tga");
+                }
+
+                else if (args[2] == "subtract") {
+                    Image upperLayer = Image();
+                    upperLayer.ReadTGA(args[1]);
+
+                    Image lowerLayer = Image();
+                    lowerLayer.ReadTGA(args[3]);
+                    trackingImage.Subtract(upperLayer, lowerLayer);
+                }
+
+                else if (args[2] == "overlay") {
+                    Image upperLayer = Image();
+                    upperLayer.ReadTGA(args[1]);
+
+                    Image lowerLayer = Image();
+                    lowerLayer.ReadTGA(args[3]);
+                    trackingImage.Overlay(upperLayer, lowerLayer);
+                }
+
+                else if (args[2] == "screen") {
+                    Image upperLayer = Image();
+                    upperLayer.ReadTGA(args[1]);
+
+                    Image lowerLayer = Image();
+                    lowerLayer.ReadTGA(args[3]);
+                    trackingImage.Screen(upperLayer, lowerLayer);
+                }
+
+                else if (args[2] == "combine") {
+                    Image blueChannel = Image();
+                    blueChannel.ReadTGA(args[1]);
+
+                    Image greenChannel = Image();
+                    greenChannel.ReadTGA(args[3]);
+
+                    Image redChannel = Image();
+                    redChannel.ReadTGA(args[4]);
+
+                    trackingImage.ChannelCombination(blueChannel, greenChannel, redChannel);
+                }
+
+                else if (args[2] == "flip") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+                    image.UpsideDown();
+                }
+
+                else if (args[2] == "onlyred") {
+                    Image redChannel = Image();
+                    redChannel.ReadTGA(args[1]);
+
+                    redChannel.RedChannel();
+                }
+
+                else if (args[2] == "onlygreen") {
+                    Image greenChannel = Image();
+                    greenChannel.ReadTGA(args[1]);
+
+                    greenChannel.GreenChannel();
+                }
+                else if (args[2] == "onlyblue") {
+                    Image blueChannel = Image();
+                    blueChannel.ReadTGA(args[1]);
+
+                    blueChannel.BlueChannel();
+                }
+                else if (args[2] == "addred") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.AddRedChannel(stoi(args[3]));
+                }
+                else if (args[2] == "addgreen") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.AddGreenChannel(stoi(args[3]));
+                }
+
+                else if (args[2] == "addred") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.AddBlueChannel(stoi(args[3]));
+                }
+                else if (args[2] == "scalered") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.ScaleRed(stoi(args[3]));
+                }
+                else if (args[2] == "scalegreen") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.ScaleGreen(stoi(args[3]));
+                }
+                else if (args[2] == "scaleblue") {
+                    Image image = Image();
+                    image.ReadTGA(args[1]);
+
+                    image.ScaleBlue(stoi(args[3]));
+                }
+
+
+            }
+
+        }
     }
 
-}
+
+
+
+
 
 
     //task one
