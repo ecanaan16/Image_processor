@@ -8,6 +8,7 @@ using namespace std;
 int main(int argc, const char* argv[]) {
     vector<string> args;
     vector<string> methods = {"Multiply"};
+    Image trackingImage = Image();
 
     for (int i = 1; i < argc; i++) {
         args.push_back(argv[i]);
@@ -29,17 +30,76 @@ int main(int argc, const char* argv[]) {
     }
 
     else if (args[1].find(".tga") == string::npos) {
-        cout << "Invalid argument.";
+        cout << "Invalid argument, invalid file name.";
     }
 
-    else if (args.size() < 3) {
-        cout << "Missing argument.";
-    }
     else {
         ifstream file(args[1], ios::binary);
         if (!file.is_open()) {
             cout << "Invalid file name." << endl;
         }
+        else {
+            if (args[2] == "multiply") {
+                Image upperLayer = Image();
+                upperLayer.ReadTGA(args[1]);
+
+                Image lowerLayer = Image();
+                lowerLayer.ReadTGA(args[3]);
+                trackingImage.Multiply(upperLayer, lowerLayer);
+            }
+
+            else if (args[2] == "subtract") {
+                Image upperLayer = Image();
+                upperLayer.ReadTGA(args[1]);
+
+                Image lowerLayer = Image();
+                lowerLayer.ReadTGA(args[3]);
+                trackingImage.Subtract(upperLayer, lowerLayer);
+            }
+
+            else if (args[2] == "overlay") {
+                Image upperLayer = Image();
+                upperLayer.ReadTGA(args[1]);
+
+                Image lowerLayer = Image();
+                lowerLayer.ReadTGA(args[3]);
+                trackingImage.Overlay(upperLayer, lowerLayer);
+            }
+
+            else if (args[2] == "screen") {
+                Image upperLayer = Image();
+                upperLayer.ReadTGA(args[1]);
+
+                Image lowerLayer = Image();
+                lowerLayer.ReadTGA(args[3]);
+                trackingImage.Screen(upperLayer, lowerLayer);
+            }
+
+            else if (args[2] == "combine") {
+                Image blueChannel = Image();
+                blueChannel.ReadTGA(args[1]);
+
+                Image greenChannel = Image();
+                greenChannel.ReadTGA(args[3]);
+
+                Image redChannel = Image();
+                redChannel.ReadTGA(args[4]);
+
+                trackingImage.ChannelCombination(blueChannel, greenChannel, redChannel);
+            }
+
+            else if (args[2] == "flip") {
+                Image image = Image();
+                image.ReadTGA(args[1]);
+                trackingImage.UpsideDown(image);
+            }
+
+
+
+
+
+        }
+
     }
 
 }
