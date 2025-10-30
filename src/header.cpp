@@ -303,6 +303,28 @@ void Image::AddGreenChannel(int num) {
     }
 }
 
+void Image::AddBlueChannel(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].BLUE + num > 255) {
+            pixels[i].BLUE = 255;
+        }
+        else {
+            pixels[i].BLUE += num;
+        }
+    }
+}
+
+void Image::AddRedChannel(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].RED + num > 255) {
+            pixels[i].RED = 255;
+        }
+        else {
+            pixels[i].RED += num;
+        }
+    }
+}
+
 void Image::ScaleRed(int num) {
     for (int i = 0; i < pixels.size(); i++) {
         if (pixels[i].RED * num > 255){
@@ -327,6 +349,20 @@ void Image::ScaleBlue(int num) {
         }
         else {
             pixels[i].BLUE *= num;
+        }
+    }
+}
+
+void Image::ScaleGreen(int num) {
+    for (int i = 0; i < pixels.size(); i++) {
+        if (pixels[i].GREEN * num > 1) {
+            pixels[i].GREEN = 255;
+        }
+        else if (pixels[i].GREEN * num < 0) {
+            pixels[i].GREEN = 0;
+        }
+        else {
+            pixels[i].GREEN *= num;
         }
     }
 }

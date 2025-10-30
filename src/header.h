@@ -70,9 +70,12 @@ struct Image {
     void Multiply(Image& upperLayer, Image& lowerLayer);
     void ScaleRed(int num);
     void ScaleBlue(int num);
+    void ScaleGreen(int num);
 
     void Add(Image& upperLayer, Image& lowerLayer);
     void AddGreenChannel(int num);
+    void AddBlueChannel(int num);
+    void AddRedChannel(int num);
 
     void Subtract(Image& upperLayer, Image& lowerLayer);
     void Screen(Image& upperLayer, Image& lowerLayer);

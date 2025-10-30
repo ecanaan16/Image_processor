@@ -4,7 +4,7 @@
 
 #include "header.h"
 using namespace std;
-int main() {
+int main(int argc, const char** argv) {
 
     //task one
      Image combined1 = Image();
