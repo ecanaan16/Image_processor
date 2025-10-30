@@ -1,125 +1,164 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
 
 #include "header.h"
 using namespace std;
-int main(int argc, const char** argv) {
+int main(int argc, const char* argv[]) {
+    vector<string> args;
+    vector<string> methods = {"Multiply"};
+
+    for (int i = 1; i < argc; i++) {
+        args.push_back(argv[i]);
+    }
+
+    if (argc == 1 || args[0] == "--help") {
+        cout << "Project 2: Image Processing, Fall 2023" << endl;
+        cout << "Usage:" << endl;
+        cout << "\t" << argv[0] << " [output]";
+        cout << " [method] [...]" << endl;
+    }
+
+    else if (args[0].find(".tga") == string::npos) {
+        cout << "Invalid file name." << endl;
+    }
+
+    else if (find(methods.begin(), methods.end(),args[2]) != string::npos) {
+        cout << "Invalid method name.";
+    }
+
+    else if (args[1].find(".tga") == string::npos) {
+        cout << "Invalid argument.";
+    }
+
+    else if (args.size() < 3) {
+        cout << "Missing argument.";
+    }
+    else {
+        ifstream file(args[1], ios::binary);
+        if (!file.is_open()) {
+            cout << "Invalid file name." << endl;
+        }
+    }
+
+}
+
 
     //task one
-     Image combined1 = Image();
-
-     Image layer1 = Image();
-     layer1.ReadTGA("input/layer1.tga");
-
-
-     Image pattern1 = Image();
-     pattern1.ReadTGA("input/pattern1.tga");
-
-    combined1.Multiply(layer1, pattern1);
-    combined1.WriteTGA("output/part1.tga");
-
-
-    //task two
-    Image combined2 = Image();
-
-    Image car = Image();
-    car.ReadTGA("input/car.tga");
-
-    Image layer2 = Image();
-    layer2.ReadTGA("input/layer2.tga");
-
-    combined2.Subtract(car, layer2);
-    //combined2.Display();
-    combined2.WriteTGA("output/part2.tga");
-
-    //task 3
-    Image pattern2 = Image();
-    pattern2.ReadTGA("input/pattern2.tga");
-
-    Image combined3 = Image();
-    combined3.Multiply(layer1, pattern2);
-
-    Image text = Image();
-    text.ReadTGA("input/text.tga");
-
-    Image combined4 = Image();
-    combined4.Screen(combined3, text);
-    //combined4.Display();
-    combined4.WriteTGA("output/part3.tga");
-
-    //task 4
-    Image circles = Image();
-    circles.ReadTGA("input/circles.tga");
-    Image combined5 = Image();
-
-    combined5.Multiply(layer2, circles);
-
-    Image combined6 = Image();
-    combined6.Subtract(combined5, pattern2);
-    combined6.WriteTGA("output/part4.tga");
-
-    //task 5
-    Image combined7 = Image();
-    combined7.Overlay(layer1, pattern1);
-    combined7.WriteTGA("output/part5.tga");
-
-    //task 6
-    car.AddGreenChannel(200);
-    car.WriteTGA("output/part6.tga");
-
-    //task 7
-    Image car2 = Image();
-    car2.ReadTGA("input/car.tga");
-
-    car2.ScaleRed(4);
-    car2.ScaleBlue(0);
-
-    car2.WriteTGA("output/part7.tga");
-
-    //task 8
-    Image car3 = Image();
-    car3.ReadTGA("input/car.tga");
-
-    Image redChannel = car3;
-    redChannel.RedChannel();
-    redChannel.WriteTGA("output/part8_r.tga");
-
-    Image blueChannel = car3;
-    blueChannel.BlueChannel();
-    blueChannel.WriteTGA("output/part8_b.tga");
-
-    Image greenChannel = car3;
-    greenChannel.GreenChannel();
-    greenChannel.WriteTGA("output/part8_g.tga");
-
-    //task 9
-    Image layerRed = Image();
-    layerRed.ReadTGA("input/layer_red.tga");
-
-
-    Image layerBlue = Image();
-    layerBlue.ReadTGA("input/layer_blue.tga");
-
-
-    Image layerGreen = Image();
-    layerGreen.ReadTGA("input/layer_green.tga");
-
-    Image combined8 = Image();
-    combined8.ChannelCombination(layerBlue, layerGreen, layerRed);
-    combined8.WriteTGA("output/part9.tga");
-
-    //task 10
-    Image text2 = Image();
-
-    text2.ReadTGA("input/text2.tga");
-
-    Image flipped = Image();
-    flipped.UpsideDown(text2);
-
-
-    flipped.WriteTGA("output/part10.tga");
-
-    return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
-}
+//      Image combined1 = Image();
+//
+//      Image layer1 = Image();
+//      layer1.ReadTGA("input/layer1.tga");
+//
+//
+//      Image pattern1 = Image();
+//      pattern1.ReadTGA("input/pattern1.tga");
+//
+//     combined1.Multiply(layer1, pattern1);
+//     combined1.WriteTGA("output/part1.tga");
+//
+//
+//     //task two
+//     Image combined2 = Image();
+//
+//     Image car = Image();
+//     car.ReadTGA("input/car.tga");
+//
+//     Image layer2 = Image();
+//     layer2.ReadTGA("input/layer2.tga");
+//
+//     combined2.Subtract(car, layer2);
+//     //combined2.Display();
+//     combined2.WriteTGA("output/part2.tga");
+//
+//     //task 3
+//     Image pattern2 = Image();
+//     pattern2.ReadTGA("input/pattern2.tga");
+//
+//     Image combined3 = Image();
+//     combined3.Multiply(layer1, pattern2);
+//
+//     Image text = Image();
+//     text.ReadTGA("input/text.tga");
+//
+//     Image combined4 = Image();
+//     combined4.Screen(combined3, text);
+//     //combined4.Display();
+//     combined4.WriteTGA("output/part3.tga");
+//
+//     //task 4
+//     Image circles = Image();
+//     circles.ReadTGA("input/circles.tga");
+//     Image combined5 = Image();
+//
+//     combined5.Multiply(layer2, circles);
+//
+//     Image combined6 = Image();
+//     combined6.Subtract(combined5, pattern2);
+//     combined6.WriteTGA("output/part4.tga");
+//
+//     //task 5
+//     Image combined7 = Image();
+//     combined7.Overlay(layer1, pattern1);
+//     combined7.WriteTGA("output/part5.tga");
+//
+//     //task 6
+//     car.AddGreenChannel(200);
+//     car.WriteTGA("output/part6.tga");
+//
+//     //task 7
+//     Image car2 = Image();
+//     car2.ReadTGA("input/car.tga");
+//
+//     car2.ScaleRed(4);
+//     car2.ScaleBlue(0);
+//
+//     car2.WriteTGA("output/part7.tga");
+//
+//     //task 8
+//     Image car3 = Image();
+//     car3.ReadTGA("input/car.tga");
+//
+//     Image redChannel = car3;
+//     redChannel.RedChannel();
+//     redChannel.WriteTGA("output/part8_r.tga");
+//
+//     Image blueChannel = car3;
+//     blueChannel.BlueChannel();
+//     blueChannel.WriteTGA("output/part8_b.tga");
+//
+//     Image greenChannel = car3;
+//     greenChannel.GreenChannel();
+//     greenChannel.WriteTGA("output/part8_g.tga");
+//
+//     //task 9
+//     Image layerRed = Image();
+//     layerRed.ReadTGA("input/layer_red.tga");
+//
+//
+//     Image layerBlue = Image();
+//     layerBlue.ReadTGA("input/layer_blue.tga");
+//
+//
+//     Image layerGreen = Image();
+//     layerGreen.ReadTGA("input/layer_green.tga");
+//
+//     Image combined8 = Image();
+//     combined8.ChannelCombination(layerBlue, layerGreen, layerRed);
+//     combined8.WriteTGA("output/part9.tga");
+//
+//     //task 10
+//     Image text2 = Image();
+//
+//     text2.ReadTGA("input/text2.tga");
+//
+//     Image flipped = Image();
+//     flipped.UpsideDown(text2);
+//
+//
+//     flipped.WriteTGA("output/part10.tga");
+//
+//     return 0;
+//     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+// }
