@@ -56,107 +56,129 @@ int main(int argc, const char* argv[]) {
                     trackingImage.WriteTGA("output.tga");
                 }
 
-                else if (args[2] == "subtract") {
+                else if (args[1] == "subtract") {
                     Image upperLayer = Image();
-                    upperLayer.ReadTGA(args[1]);
+                    upperLayer.ReadTGA(args[0]);
+                    cout<<"hello world";
 
                     Image lowerLayer = Image();
-                    lowerLayer.ReadTGA(args[3]);
+                    lowerLayer.ReadTGA(args[2]);
                     trackingImage.Subtract(upperLayer, lowerLayer);
+                    trackingImage.WriteTGA("output.tga");
                 }
 
-                else if (args[2] == "overlay") {
+                else if (args[1] == "overlay") {
                     Image upperLayer = Image();
-                    upperLayer.ReadTGA(args[1]);
+                    upperLayer.ReadTGA(args[0]);
 
                     Image lowerLayer = Image();
-                    lowerLayer.ReadTGA(args[3]);
+                    lowerLayer.ReadTGA(args[2]);
                     trackingImage.Overlay(upperLayer, lowerLayer);
+                    trackingImage.WriteTGA("output.tga");
                 }
 
-                else if (args[2] == "screen") {
+                else if (args[1] == "screen") {
                     Image upperLayer = Image();
-                    upperLayer.ReadTGA(args[1]);
+                    upperLayer.ReadTGA(args[0]);
 
                     Image lowerLayer = Image();
-                    lowerLayer.ReadTGA(args[3]);
+                    lowerLayer.ReadTGA(args[2]);
                     trackingImage.Screen(upperLayer, lowerLayer);
+                    trackingImage.WriteTGA("output.tga");
                 }
 
-                else if (args[2] == "combine") {
+                else if (args[1] == "combine") {
                     Image blueChannel = Image();
-                    blueChannel.ReadTGA(args[1]);
+                    blueChannel.ReadTGA(args[0]);
 
                     Image greenChannel = Image();
-                    greenChannel.ReadTGA(args[3]);
+                    greenChannel.ReadTGA(args[2]);
 
                     Image redChannel = Image();
-                    redChannel.ReadTGA(args[4]);
+                    redChannel.ReadTGA(args[3]);
 
                     trackingImage.ChannelCombination(blueChannel, greenChannel, redChannel);
+                    trackingImage.WriteTGA("output.tga");
+
                 }
 
-                else if (args[2] == "flip") {
+                else if (args[1] == "flip") {
                     Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.ReadTGA(args[0]);
                     image.UpsideDown();
                 }
 
-                else if (args[2] == "onlyred") {
+                else if (args[1] == "onlyred") {
                     Image redChannel = Image();
-                    redChannel.ReadTGA(args[1]);
+                    redChannel.ReadTGA(args[0]);
 
                     redChannel.RedChannel();
+                    redChannel.WriteTGA("output.tga");
+
                 }
 
-                else if (args[2] == "onlygreen") {
+                else if (args[1] == "onlygreen") {
                     Image greenChannel = Image();
-                    greenChannel.ReadTGA(args[1]);
+                    greenChannel.ReadTGA(args[0]);
 
                     greenChannel.GreenChannel();
+                    greenChannel.WriteTGA("output.tga");
+
                 }
-                else if (args[2] == "onlyblue") {
+                else if (args[1] == "onlyblue") {
                     Image blueChannel = Image();
-                    blueChannel.ReadTGA(args[1]);
+                    blueChannel.ReadTGA(args[0]);
 
                     blueChannel.BlueChannel();
+                    blueChannel.WriteTGA("output.tga");
+
                 }
-                else if (args[2] == "addred") {
+                else if (args[1] == "addred") {
+                    Image image = Image();
+                    image.ReadTGA(args[0]);
+
+                    image.AddRedChannel(stoi(args[2]));
+                    image.WriteTGA("output.tga");
+                }
+                else if (args[1] == "addgreen") {
                     Image image = Image();
                     image.ReadTGA(args[1]);
 
-                    image.AddRedChannel(stoi(args[3]));
-                }
-                else if (args[2] == "addgreen") {
-                    Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.AddGreenChannel(stoi(args[2]));
+                    image.WriteTGA("output.tga");
 
-                    image.AddGreenChannel(stoi(args[3]));
                 }
 
-                else if (args[2] == "addred") {
+                else if (args[1] == "addred") {
                     Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.ReadTGA(args[0]);
 
-                    image.AddBlueChannel(stoi(args[3]));
+                    image.AddBlueChannel(stoi(args[2]));
+                    image.WriteTGA("output.tga");
+
                 }
-                else if (args[2] == "scalered") {
+                else if (args[1] == "scalered") {
                     Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.ReadTGA(args[0]);
 
-                    image.ScaleRed(stoi(args[3]));
+                    image.ScaleRed(stoi(args[2]));
+                    image.WriteTGA("output.tga");
+
                 }
-                else if (args[2] == "scalegreen") {
+                else if (args[1] == "scalegreen") {
                     Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.ReadTGA(args[0]);
 
-                    image.ScaleGreen(stoi(args[3]));
+                    image.ScaleGreen(stoi(args[2]));
+                    image.WriteTGA("output.tga");
                 }
-                else if (args[2] == "scaleblue") {
+                else if (args[1] == "scaleblue") {
                     Image image = Image();
-                    image.ReadTGA(args[1]);
+                    image.ReadTGA(args[0]);
 
-                    image.ScaleBlue(stoi(args[3]));
+                    image.ScaleBlue(stoi(args[2]));
+                    image.WriteTGA("output.tga");
+
                 }
 
 
