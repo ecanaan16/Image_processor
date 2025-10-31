@@ -72,7 +72,7 @@ struct Image {
     void ScaleBlue(int num);
     void ScaleGreen(int num);
 
-    void Add(Image& upperLayer, Image& lowerLayer);
+    void Add(Image& lowerLayer);
     void AddGreen(int num);
     void AddBlue(int num);
     void AddRed(int num);
@@ -88,7 +88,7 @@ struct Image {
 
     void Combine(Image& blueChannel, Image& greenChannel);
 
-    void UpsideDown();
+    void Flip();
 
     int GetPixelSize();
 };

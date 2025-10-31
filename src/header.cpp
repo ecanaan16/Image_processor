@@ -221,8 +221,8 @@ void Image::ReadTGA(const string& path) {
     ifstream file(path, ios_base::binary);
 
     if (!file.is_open()) {
-        cerr << "Error: Input file '"<< path << "' not found." << endl;
-        return;
+        cerr << "File does not exist" << endl;
+        exit(0);
     }
 
     file.read(reinterpret_cast<char*>(&header.id_length), sizeof(header.id_length));
@@ -279,14 +279,14 @@ void Image::Multiply(Image& lowerLayer) {
     }
 }
 
-void Image::Add(Image& upperLayer, Image& lowerLayer) {
-    header = upperLayer.header;
-    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = upperLayer.pixels[i];
+void Image::Add(Image& lowerLayer) {
+
+    for (int i = 0; i < GetPixelSize(); i++) {
+        Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 + pixel2;
-        pixels.push_back(blended);
+        pixels[i] = blended;
     }
 }
 
@@ -420,17 +420,21 @@ void Image::OnlyGreen() {
 }
 
 void Image::Combine(Image &blueChannel, Image &greenChannel) {
-    header = blueChannel.header;
+
     for (int i = 0; i < GetPixelSize(); i++) {
         Pixel pixel = Pixel(blueChannel.pixels[i].BLUE, greenChannel.pixels[i].GREEN, pixels[i].RED);
-        pixels.push_back(pixel);
+        pixels[i] = pixel;
     }
 }
 
-void Image::UpsideDown() {
+void Image::Flip() {
+    vector<Pixel> flipped;
+    int j = 0;
     for (int i = pixels.size() - 1; i >= 0; i--) {
-         pixels.push_back(pixels[i]);
+         flipped.push_back(pixels[i]);
+        j++;
     }
+    pixels = flipped;
 }
 
 
