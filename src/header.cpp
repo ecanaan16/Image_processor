@@ -270,13 +270,12 @@ void Image::ReadTGA(const string& path) {
 }
 
 void Image::Multiply(Image& lowerLayer) {
-
     for (int i = 0; i < GetPixelSize(); i++) {
         Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 * pixel2;
-        pixels.push_back(blended);
+        pixels[i] = blended;
     }
 }
 
@@ -292,6 +291,7 @@ void Image::Add(Image& upperLayer, Image& lowerLayer) {
 }
 
 void Image::AddGreen(int num) {
+
     for (int i = 0; i < pixels.size(); i++) {
         if (pixels[i].GREEN + num > 255) {
             pixels[i].GREEN = 255;
@@ -373,27 +373,28 @@ void Image::Subtract(Image& lowerLayer) {
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 - pixel2;
-        pixels.push_back(blended);
+        pixels[i] = blended;
     }
 }
 
 void Image::Screen(Image& upperLayer) {
-    header = upperLayer.header;
+
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
         Pixel pixel2 = pixels[i];
 
         Pixel blended = pixel1.ScreenFormula(pixel2);
-        pixels.push_back(blended);
+        pixels[i] = blended;
     }
 }
 
 void Image::Overlay(Image& lowerLayer) {
+
     for (int i = 0; i < GetPixelSize(); i++) {
         Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
         Pixel blended = pixel1.OverlayFormula(pixel2);
-        pixels.push_back(blended);
+        pixels[i] = blended;
     }
 }
 

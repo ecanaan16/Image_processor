@@ -14,14 +14,12 @@ int main(int argc, const char* argv[]) {
     "addred", "addblue", "addgreen", "scalered", "scaleblue",
     "scalegreen"};
 
-
-
     //increasing space complexity...
     for (int i = 1; i < argc; i++) {
         args.push_back(argv[i]);
     }
 
-    if (argc == 1 || args[0] == "--help") {
+    if (argc == 0 || args[0] == "--help") {
         cout << "Project 2: Image Processing, Fall 2023" << endl;
         cout << "Usage:" << endl;
         cout << "\t" << argv[0] << " [output]";
@@ -30,6 +28,7 @@ int main(int argc, const char* argv[]) {
     }
 
     else if (args[0].find(".tga") == string::npos) {
+        cout<< "HI";
         cerr << "Invalid file name." << endl;
     }
 
@@ -37,14 +36,11 @@ int main(int argc, const char* argv[]) {
         cerr << "Invalid file name." << endl;
     }
 
-
     else {
-        cout <<"Hello world" << endl;
         Image trackingImage = Image();
-        trackingImage.ReadTGA(args[2]);
+        trackingImage.ReadTGA(args[1]);
 
         int i = 2;
-        cout<<"2";
         while (i < args.size()){
 
             if (find(methods.begin(), methods.end(),args[i]) == methods.end()) {
@@ -58,6 +54,7 @@ int main(int argc, const char* argv[]) {
 
                 else if (args[i+1].find(".tga") == string::npos) {
                     int intVal;
+
                     try {
                         intVal = stoi(args[i+1]);
                     }
@@ -100,11 +97,11 @@ int main(int argc, const char* argv[]) {
                 }
 
                 ifstream file(args[i+1]);
-                if (!file) {
+                if (!file.is_open()) {
                     cerr << "Invalid argument, file does not exist.";
                 }
 
-                if (args[i] == "flip") {
+                else if (args[i] == "flip") {
                     trackingImage.UpsideDown();
                     i+=1;
                 }
@@ -126,6 +123,7 @@ int main(int argc, const char* argv[]) {
 
                 else if (args[i] == "multiply") {
                     Image lowerLayer = Image();
+                    cout << args[i+1]<<endl;
                     lowerLayer.ReadTGA(args[i+1]);
                     trackingImage.Multiply(lowerLayer);
                     i+=2;
