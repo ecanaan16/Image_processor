@@ -67,26 +67,26 @@ struct Image {
     void ReadTGA(const string& file);
     void Display();
 
-    void Multiply(Image& upperLayer, Image& lowerLayer);
+    void Multiply(Image& lowerLayer);
     void ScaleRed(int num);
     void ScaleBlue(int num);
     void ScaleGreen(int num);
 
     void Add(Image& upperLayer, Image& lowerLayer);
-    void AddGreenChannel(int num);
-    void AddBlueChannel(int num);
-    void AddRedChannel(int num);
+    void AddGreen(int num);
+    void AddBlue(int num);
+    void AddRed(int num);
 
-    void Subtract(Image& upperLayer, Image& lowerLayer);
-    void Screen(Image& upperLayer, Image& lowerLayer);
-    void Overlay(Image& upperLayer, Image& lowerLayer);
+    void Subtract(Image& lowerLayer);
+    void Screen(Image& lowerLayer);
+    void Overlay(Image& lowerLayer);
     void WriteTGA(const string& file);
 
-    void RedChannel();
-    void BlueChannel();
-    void GreenChannel();
+    void OnlyRed();
+    void OnlyBlue();
+    void OnlyGreen();
 
-    void ChannelCombination(Image& blueChannel, Image& greenChannel, Image& redChannel);
+    void Combine(Image& blueChannel, Image& greenChannel);
 
     void UpsideDown();
 

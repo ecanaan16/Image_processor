@@ -269,11 +269,10 @@ void Image::ReadTGA(const string& path) {
     }
 }
 
-void Image::Multiply(Image& upperLayer, Image& lowerLayer) {
-    header = upperLayer.header;
+void Image::Multiply(Image& lowerLayer) {
 
-    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = upperLayer.pixels[i];
+    for (int i = 0; i < GetPixelSize(); i++) {
+        Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 * pixel2;
@@ -292,7 +291,7 @@ void Image::Add(Image& upperLayer, Image& lowerLayer) {
     }
 }
 
-void Image::AddGreenChannel(int num) {
+void Image::AddGreen(int num) {
     for (int i = 0; i < pixels.size(); i++) {
         if (pixels[i].GREEN + num > 255) {
             pixels[i].GREEN = 255;
@@ -303,7 +302,7 @@ void Image::AddGreenChannel(int num) {
     }
 }
 
-void Image::AddBlueChannel(int num) {
+void Image::AddBlue(int num) {
     for (int i = 0; i < pixels.size(); i++) {
         if (pixels[i].BLUE + num > 255) {
             pixels[i].BLUE = 255;
@@ -314,7 +313,7 @@ void Image::AddBlueChannel(int num) {
     }
 }
 
-void Image::AddRedChannel(int num) {
+void Image::AddRed(int num) {
     for (int i = 0; i < pixels.size(); i++) {
         if (pixels[i].RED + num > 255) {
             pixels[i].RED = 255;
@@ -367,11 +366,10 @@ void Image::ScaleGreen(int num) {
     }
 }
 
-void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
-    header = upperLayer.header;
+void Image::Subtract(Image& lowerLayer) {
 
-    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = upperLayer.pixels[i];
+    for (int i = 0; i < GetPixelSize(); i++) {
+        Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
 
         Pixel blended = pixel1 - pixel2;
@@ -379,52 +377,51 @@ void Image::Subtract(Image& upperLayer, Image& lowerLayer) {
     }
 }
 
-void Image::Screen(Image& upperLayer, Image& lowerLayer) {
+void Image::Screen(Image& upperLayer) {
     header = upperLayer.header;
     for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
         Pixel pixel1 = upperLayer.pixels[i];
-        Pixel pixel2 = lowerLayer.pixels[i];
+        Pixel pixel2 = pixels[i];
 
         Pixel blended = pixel1.ScreenFormula(pixel2);
         pixels.push_back(blended);
     }
 }
 
-void Image::Overlay(Image& upperLayer, Image& lowerLayer) {
-    header = upperLayer.header;
-    for (int i = 0; i < upperLayer.GetPixelSize(); i++) {
-        Pixel pixel1 = upperLayer.pixels[i];
+void Image::Overlay(Image& lowerLayer) {
+    for (int i = 0; i < GetPixelSize(); i++) {
+        Pixel pixel1 = pixels[i];
         Pixel pixel2 = lowerLayer.pixels[i];
         Pixel blended = pixel1.OverlayFormula(pixel2);
         pixels.push_back(blended);
     }
 }
 
-void Image::RedChannel() {
+void Image::OnlyRed() {
     for (int i = 0; i < pixels.size(); i++) {
         pixels[i].BLUE = pixels[i].RED;
         pixels[i].GREEN = pixels[i].RED;
     }
 }
 
-void Image::BlueChannel() {
+void Image::OnlyBlue() {
     for (int i = 0; i < pixels.size(); i++) {
         pixels[i].RED = pixels[i].BLUE;
         pixels[i].GREEN = pixels[i].BLUE;
     }
 }
 
-void Image::GreenChannel() {
+void Image::OnlyGreen() {
     for (int i = 0; i < pixels.size(); i++) {
         pixels[i].BLUE = pixels[i].GREEN;
         pixels[i].RED = pixels[i].GREEN;
     }
 }
 
-void Image::ChannelCombination(Image &blueChannel, Image &greenChannel, Image &redChannel) {
+void Image::Combine(Image &blueChannel, Image &greenChannel) {
     header = blueChannel.header;
-    for (int i = 0; i < blueChannel.GetPixelSize(); i++) {
-        Pixel pixel = Pixel(blueChannel.pixels[i].BLUE, greenChannel.pixels[i].GREEN, redChannel.pixels[i].RED);
+    for (int i = 0; i < GetPixelSize(); i++) {
+        Pixel pixel = Pixel(blueChannel.pixels[i].BLUE, greenChannel.pixels[i].GREEN, pixels[i].RED);
         pixels.push_back(pixel);
     }
 }
