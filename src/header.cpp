@@ -127,7 +127,7 @@ Pixel Pixel::operator+(Pixel& other) {
             normalized.push_back(0);
         }
         else {
-            normalized.push_back(unnormalized[i]);
+            normalized.push_back((char)unnormalized[i]);
         }
     }
     return Pixel(normalized[0], normalized[1], normalized[2]);
@@ -221,7 +221,7 @@ void Image::ReadTGA(const string& path) {
     ifstream file(path, ios_base::binary);
 
     if (!file.is_open()) {
-        cerr << "File does not exist" << endl;
+        cerr << "Invalid argument, file does not exist." << endl;
         exit(0);
     }
 
@@ -340,7 +340,7 @@ void Image::ScaleRed(int num) {
 
 void Image::ScaleBlue(int num) {
     for (int i = 0; i < pixels.size(); i++) {
-        if (pixels[i].BLUE * num > 1) {
+        if (pixels[i].BLUE * num > 255) {
             pixels[i].BLUE = 255;
         }
         else if (pixels[i].BLUE * num < 0) {
@@ -354,7 +354,7 @@ void Image::ScaleBlue(int num) {
 
 void Image::ScaleGreen(int num) {
     for (int i = 0; i < pixels.size(); i++) {
-        if (pixels[i].GREEN * num > 1) {
+        if (pixels[i].GREEN * num > 255) {
             pixels[i].GREEN = 255;
         }
         else if (pixels[i].GREEN * num < 0) {
